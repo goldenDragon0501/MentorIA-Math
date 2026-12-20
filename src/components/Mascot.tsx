@@ -1,0 +1,87 @@
+type Props = {
+  className?: string;
+  mood?: "happy" | "thinking" | "cheer";
+  cap?: boolean;
+};
+
+/** MentorIA's friendly robot tutor, drawn in SVG so it scales and stays crisp. */
+export function Mascot({ className = "", mood = "happy", cap = false }: Props) {
+  return (
+    <svg viewBox="0 0 200 220" className={className} role="img" aria-label="MentorIA, tu tutor">
+      <defs>
+        <linearGradient id="m-body" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#dcebdf" />
+        </linearGradient>
+        <linearGradient id="m-screen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#173d22" />
+          <stop offset="1" stopColor="#0b2913" />
+        </linearGradient>
+        <radialGradient id="m-glow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#84d494" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#84d494" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      <ellipse cx="100" cy="115" rx="95" ry="95" fill="url(#m-glow)" />
+
+      {/* body */}
+      <path d="M58 150c0-14 18-24 42-24s42 10 42 24v38c0 10-8 18-18 18H76c-10 0-18-8-18-18z" fill="url(#m-body)" stroke="#b4e7bd" strokeWidth="2" />
+      <circle cx="100" cy="166" r="11" fill="#2ca447" />
+      <path d="M94 170v-8l6 5 6-5v8" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* arms */}
+      {mood === "cheer" ? (
+        <>
+          <path d="M60 152c-14-8-20-24-18-36" fill="none" stroke="#dcebdf" strokeWidth="14" strokeLinecap="round" />
+          <path d="M140 152c14-8 20-24 18-36" fill="none" stroke="#dcebdf" strokeWidth="14" strokeLinecap="round" />
+          <circle cx="42" cy="112" r="9" fill="#1b6e30" />
+          <circle cx="158" cy="112" r="9" fill="#1b6e30" />
+        </>
+      ) : (
+        <>
+          <path d="M60 152c-10 6-14 18-12 30" fill="none" stroke="#dcebdf" strokeWidth="14" strokeLinecap="round" />
+          <path d="M140 152c12 2 20-6 24-16" fill="none" stroke="#dcebdf" strokeWidth="14" strokeLinecap="round" />
+          <circle cx="48" cy="184" r="9" fill="#1b6e30" />
+          <circle cx="165" cy="134" r="9" fill="#1b6e30" />
+        </>
+      )}
+
+      {/* head */}
+      <rect x="42" y="42" width="116" height="92" rx="40" fill="url(#m-body)" stroke="#b4e7bd" strokeWidth="2" />
+      <rect x="34" y="74" width="14" height="30" rx="7" fill="#2ca447" />
+      <rect x="152" y="74" width="14" height="30" rx="7" fill="#2ca447" />
+      <rect x="54" y="54" width="92" height="68" rx="30" fill="url(#m-screen)" />
+
+      {/* face */}
+      {mood === "thinking" ? (
+        <>
+          <circle cx="82" cy="84" r="6" fill="#6ee787" />
+          <circle cx="118" cy="84" r="6" fill="#6ee787" />
+          <path d="M88 106h24" stroke="#6ee787" strokeWidth="5" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <path d="M72 88c4-8 16-8 20 0" fill="none" stroke="#6ee787" strokeWidth="5.5" strokeLinecap="round" />
+          <path d="M108 88c4-8 16-8 20 0" fill="none" stroke="#6ee787" strokeWidth="5.5" strokeLinecap="round" />
+          <path d="M84 102c8 10 24 10 32 0" fill="none" stroke="#6ee787" strokeWidth="5.5" strokeLinecap="round" />
+        </>
+      )}
+
+      {/* antenna or graduation cap */}
+      {cap ? (
+        <g>
+          <path d="M100 14 154 32 100 50 46 32z" fill="#164824" />
+          <path d="M70 40v12c0 6 14 10 30 10s30-4 30-10V40l-30 10z" fill="#1a572a" />
+          <path d="M150 33v22" stroke="#e5b93d" strokeWidth="3" />
+          <circle cx="150" cy="58" r="4" fill="#e5b93d" />
+        </g>
+      ) : (
+        <g>
+          <path d="M100 42V26" stroke="#b4e7bd" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="100" cy="22" r="7" fill="#4fbb66" />
+        </g>
+      )}
+    </svg>
+  );
+}
