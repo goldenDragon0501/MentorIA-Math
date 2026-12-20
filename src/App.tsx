@@ -4,19 +4,26 @@ import { Overview } from "./pages/Overview";
 import { ComingSoon } from "./pages/ComingSoon";
 import { Practice } from "./pages/Practice";
 import { Tutor } from "./pages/Tutor";
+import { Path } from "./pages/Path";
+import { Progress } from "./pages/Progress";
+import { Achievements } from "./pages/Achievements";
+import { Settings } from "./pages/Settings";
+import { Login, Onboarding } from "./pages/Welcome";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="login" element={<Login />} />
+        <Route path="bienvenida" element={<Onboarding />} />
         <Route element={<Layout />}>
           <Route index element={<Overview />} />
-          <Route path="ruta" element={<ComingSoon title="Mi ruta" />} />
+          <Route path="ruta" element={<Path />} />
           <Route path="tutor" element={<Tutor />} />
           <Route path="practicar" element={<Practice />} />
-          <Route path="progreso" element={<ComingSoon title="Mi progreso" />} />
-          <Route path="logros" element={<ComingSoon title="Logros" />} />
-          <Route path="ajustes" element={<ComingSoon title="Ajustes" />} />
+          <Route path="progreso" element={<Progress />} />
+          <Route path="logros" element={<Achievements />} />
+          <Route path="ajustes" element={<Settings />} />
           <Route path="*" element={<ComingSoon title="Página no encontrada" />} />
         </Route>
       </Routes>
