@@ -9,15 +9,17 @@ import { Progress } from "./pages/Progress";
 import { Achievements } from "./pages/Achievements";
 import { Settings } from "./pages/Settings";
 import { Login, Onboarding } from "./pages/Welcome";
+import { Landing } from "./pages/Landing";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route index element={<Landing />} />
         <Route path="login" element={<Login />} />
         <Route path="bienvenida" element={<Onboarding />} />
         <Route element={<Layout />}>
-          <Route index element={<Overview />} />
+          <Route path="panel" element={<Overview />} />
           <Route path="ruta" element={<Path />} />
           <Route path="tutor" element={<Tutor />} />
           <Route path="practicar" element={<Practice />} />

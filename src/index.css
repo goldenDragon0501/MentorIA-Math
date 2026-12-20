@@ -43,7 +43,7 @@
 }
 
 @layer base {
-  html { -webkit-font-smoothing: antialiased; }
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
   body {
     @apply bg-surface text-ink font-sans;
     background-image:

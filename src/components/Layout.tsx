@@ -16,7 +16,7 @@ import { useEffect, useRef, useState } from "react";
 import { student } from "../data/student";
 
 const nav = [
-  { to: "/", label: "Inicio", icon: Home, end: true },
+  { to: "/panel", label: "Inicio", icon: Home, end: true },
   { to: "/ruta", label: "Mi ruta", icon: BookOpen },
   { to: "/tutor", label: "Tutor IA", icon: Bot },
   { to: "/practicar", label: "Practicar", icon: PencilLine },
@@ -25,7 +25,7 @@ const nav = [
   { to: "/ajustes", label: "Ajustes", icon: Settings },
 ];
 
-const mobileNav = nav.filter((n) => ["/", "/ruta", "/practicar", "/tutor", "/progreso"].includes(n.to));
+const mobileNav = nav.filter((n) => ["/panel", "/ruta", "/practicar", "/tutor", "/progreso"].includes(n.to));
 
 function Logo({ compact = false }: { compact?: boolean }) {
   return (

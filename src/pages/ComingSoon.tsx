@@ -7,7 +7,7 @@ export function ComingSoon({ title }: { title: string }) {
       <Mascot mood="thinking" className="mx-auto w-36" />
       <h1 className="mt-4 text-2xl font-extrabold">{title}</h1>
       <p className="mt-2 text-muted">Estamos preparando esta sección para ti.</p>
-      <Link to="/" className="btn-primary mt-6">
+      <Link to="/panel" className="btn-primary mt-6">
         Volver al inicio
       </Link>
     </div>

@@ -169,7 +169,7 @@ export function Onboarding() {
           onClick={() => {
             if (step === 1) nav("/practicar");
             else if (step < screens.length - 1) setStep(step + 1);
-            else nav("/");
+            else nav("/panel");
           }}
         >
           {s.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -180,7 +180,7 @@ export function Onboarding() {
           </button>
         )}
         {step === 0 && (
-          <Link to="/" className="btn-ghost mt-2 w-full">
+          <Link to="/panel" className="btn-ghost mt-2 w-full">
             Saltar
           </Link>
         )}

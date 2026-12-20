@@ -88,7 +88,7 @@ export function Practice() {
     <div className="space-y-5">
       {/* top bar */}
       <div className="card flex flex-wrap items-center gap-4 p-4 animate-fade-up">
-        <Link to="/" className="grid h-10 w-10 place-items-center rounded-full hover:bg-brand-50" aria-label="Salir del ejercicio">
+        <Link to="/panel" className="grid h-10 w-10 place-items-center rounded-full hover:bg-brand-50" aria-label="Salir del ejercicio">
           <X className="h-5 w-5" aria-hidden="true" />
         </Link>
         <div className="min-w-40 flex-1">
